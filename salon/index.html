@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Encuentra tu lugar | Daira, mis XV años</title>
+<meta name="description" content="Salón en 3D con las mesas de la fiesta.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22331a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232b431f'/><rect x='10' y='10' width='12' height='12' rx='2' fill='%23dcb96c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=1">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Salón en 3D con mesas numeradas"></canvas>
+
+<header id="buscador">
+  <h1>Encuentra tu lugar</h1>
+  <label class="oculto" for="buscar">Nombre del invitado</label>
+  <input id="buscar" type="search" placeholder="Escribe tu nombre" autocomplete="off">
+  <ul id="resultados" hidden></ul>
+</header>
+
+<nav id="modos" aria-label="Forma de ver el salón">
+  <button id="m-aerea" aria-pressed="true">Desde arriba</button>
+  <button id="m-pie" aria-pressed="false">Caminar</button>
+</nav>
+<p id="ayuda" role="status"></p>
+<div id="palanca" hidden aria-hidden="true"><i></i></div>
+
+<section id="panel" hidden aria-labelledby="p-titulo">
+  <div class="cab"><h2 id="p-titulo" tabindex="-1"></h2><button id="p-cerrar" aria-label="Cerrar">&times;</button></div>
+  <p id="p-cuenta"></p>
+  <p id="p-lugar" hidden></p>
+  <button id="p-ir" class="principal">Llévame a esta mesa</button>
+  <ol id="p-lista"></ol>
+</section>
+<noscript>Esta página necesita JavaScript para mostrar el salón.</noscript>
+<p id="error" hidden>Este navegador no pudo abrir el salón en 3D. Prueba con Chrome o Safari actualizado.</p>
+<script src="../mesas-config.js?v=1"></script>
+<script type="module">
+import('./app.js?v=1').catch(e=>{console.error(e);document.getElementById('error').hidden=false});
+</script>
+</body>
+</html>
